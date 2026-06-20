@@ -11,6 +11,7 @@
     \\=================*=================//
 *************************************************/
 
+using HOKProtocol;
 using UnityEngine.UI;
 
 public class LoginWnd : WindowRoot {
@@ -28,13 +29,37 @@ public class LoginWnd : WindowRoot {
 
     public void ClickLoginBtn() {
         audioSvc.PlayUIAudio("loginBtnClick");
-        if(iptAcct.text.Length >= 3 && iptPass.text.Length >= 3) {
-            //TODO 发送网络消息，请求登录服务器
+        if(iptAcct.text.Length >= 3 && iptPass.text.Length >= 3) 
+        {
+            HOKMsg msg = new HOKMsg()
+            {
+                cmd=CMD.ReqLogin,
+                reqLogin=new ReqLogin()
+                {
+                    acct=iptAcct.text,
+                    pass=iptPass.text,
+                }
+            };
+            bool b;
             root.AddTips("请求登录");
+            netSvc.SendMsg(msg, (result) =>
+            {
+                if (result == false)
+                {
+
+                }
+            });
         }
-        else {
+        else
+        {
             //POP Tips
             root.AddTips("账号或密码为空");
         }
+    }
+
+    public void ClickGMBattleBtn()
+    {
+        SetWndState(false);
+        GMSystem.Instance.StartSimulate();
     }
 }

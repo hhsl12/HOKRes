@@ -1,23 +1,8 @@
-﻿/*************************************************
-	作者: Plane
-	邮箱: 1785275942@qq.com
-	日期: 2021/02/09 22:16
-	功能: 业务系统基类
+﻿using UnityEngine;
 
-    //=================*=================\\
-           关注微信公众号: PlaneZhong
-           关注微信服务号: qiqikertuts
-               ~~获取更多教学资讯~~
-    \\=================*=================//
-*************************************************/
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
-
+/// <summary>
+/// 业务系统基类 业务系统需要持有服务类来完成业务
+/// </summary>
 public class SysRoot : MonoBehaviour {
     protected GameRoot root;
     protected NetSvc netSvc;

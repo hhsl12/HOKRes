@@ -10,7 +10,9 @@
     \\=================*=================//
 *************************************************/
 
+using HOKProtocol;
 using PEUtils;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameRoot : MonoBehaviour {
@@ -67,6 +69,9 @@ public class GameRoot : MonoBehaviour {
         audioSvc = GetComponent<AudioSvc>();
         audioSvc.InitSvc();
 
+        GMSystem gm = GetComponent<GMSystem>();
+        gm.InitSys();
+
         LoginSys login = GetComponent<LoginSys>();
         login.InitSys();
         LobbySys lobby = GetComponent<LobbySys>();
@@ -82,4 +87,44 @@ public class GameRoot : MonoBehaviour {
     public void AddTips(string tips) {
         tipsWnd.AddTips(tips);
     }
+
+    #region
+
+    UserData userData;
+    public UserData UserData
+    {
+        set { userData = value; }
+        get { return userData; }
+    }
+
+    private uint roomID;
+    public uint RoomID
+    {
+        get { return roomID; } set { roomID = value; }
+    }
+
+    private int mapID;
+    public int MapId
+    {
+        get { return mapID; }
+        set { mapID = value; }
+
+    }
+
+    private int selfIndex;
+    public int SelfIndex
+    {
+        get { return selfIndex; }
+        set { selfIndex = value; }
+
+    }
+
+    private List<BattleHeroData> heroLst;
+    public List<BattleHeroData> HeroLst
+    {
+        get { return heroLst; }
+        set { heroLst = value; }
+
+    }
+    #endregion
 }

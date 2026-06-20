@@ -1,15 +1,4 @@
-﻿/*************************************************
-	作者: Plane
-	邮箱: 1785275942@qq.com
-	日期: 2021/02/09 21:21
-	功能: 音频服务
-
-    //=================*=================\\
-           关注微信公众号: PlaneZhong
-           关注微信服务号: qiqikertuts
-               ~~获取更多教学资讯~~
-    \\=================*=================//
-*************************************************/
+﻿
 
 using System;
 using System.Collections.Generic;
@@ -17,7 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
-
+/// <summary>
+/// 音频服务
+/// </summary>
 public class AudioSvc : MonoBehaviour {
     public static AudioSvc Instance;
     public bool TurnOnVoice;
@@ -27,6 +18,14 @@ public class AudioSvc : MonoBehaviour {
     public void InitSvc() {
         Instance = this;
         this.Log("Init AudioSvc Done.");
+    }
+
+    public void StopBGMMusi()
+    {
+        if (bgAudio != null)
+        {
+            bgAudio.Stop();
+        }
     }
 
     public void PlayBGMusic(string name, bool isLoop = true) {

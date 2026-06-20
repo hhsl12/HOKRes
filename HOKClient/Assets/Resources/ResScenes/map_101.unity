@@ -4790,6 +4790,51 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920708, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920734, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920754, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920810, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920812, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920816, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920842, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920860, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670920950, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6892474744670924418, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
         type: 3}
       propertyPath: m_Name
@@ -4799,6 +4844,66 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924422, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924428, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924498, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924518, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924560, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924580, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924630, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924650, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924672, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924698, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924742, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6892474744670924780, guid: 54e9c3e2cd2f306458b917a563cd7c6f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 54e9c3e2cd2f306458b917a563cd7c6f, type: 3}
