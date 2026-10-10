@@ -8,18 +8,54 @@ public class FightMgr : MonoBehaviour
     MapRoot mapRoot;
     EnvColliders logicEnv;
 
+    //英雄角色集合
+    List<Hero> heroLst;
+
+
     public void Init(List<BattleHeroData> battleHeroLst, MapCfg mapCfg)
     {
+        heroLst = new List<Hero>();
         //初始化碰撞环境
         InitEnv();
         //防御塔
 
         //英雄
-
+        InitHero(battleHeroLst, mapCfg);
         //小兵
 
         //delay 以后出生小兵
 
+    }
+
+    void InitHero(List<BattleHeroData> battleHeroLst, MapCfg mapCfg)
+    {
+        int sep = battleHeroLst.Count / 2;
+        for (int i = 0; i < battleHeroLst.Count; i++)
+        {
+            HerData hd = new HerData()
+            {
+                heroID = battleHeroLst[i].heroID,
+                posIndex = i,
+                userName = battleHeroLst[i].userName,
+                unitCfg = ResSvc.Instance.GetUnitConfigByID(battleHeroLst[i].heroID),
+            };
+
+            Hero hero;
+            if (i < sep)
+            {
+                hd.teamNnum = TeamEnum.Blue;
+                hd.bornPos = mapCfg.blueBorn;
+                hero = new Hero(hd);
+            }
+            else
+            {
+                hd.teamNnum = TeamEnum.Red;
+                hd.bornPos = mapCfg.redBorn;
+                hero = new Hero(hd);
+            }
+            hero.LogicInit();
+            heroLst.Add(hero);
+        }
     }
 
     void InitEnv()
@@ -33,6 +69,17 @@ public class FightMgr : MonoBehaviour
         };
         logicEnv.Init();
     }
+
+
+    public void Tick()
+    {
+        //hero tick
+        for (int i = 0; i < heroLst.Count; i++)
+        {
+            heroLst[i].LogicTick();
+        }
+    }
+
 
     List<ColliderConfig> GenerateEnvColliCfgs(Transform transEnvRoot)
     {
@@ -72,4 +119,19 @@ public class FightMgr : MonoBehaviour
         return envColliCfgLst;
     }
 
+    public void InputKey(List<OpKey> keyLst)
+    {
+        for (int i = 0; i < keyLst.Count; i++)
+        {
+
+            OpKey key = keyLst[i];
+            MainLogicUnit hero = heroLst[key.opIndex];
+            hero.InputKey(key);
+        }
+    }
+
+    public List<PEColliderBase> GetEnvColliders()
+    {
+        return logicEnv.GetEnvColliders();
+    }
 }

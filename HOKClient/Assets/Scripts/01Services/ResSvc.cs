@@ -5,7 +5,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using PEPhysx;
+using PEMath;
 /// <summary>
 /// 资源服务
 /// </summary>
@@ -47,6 +48,30 @@ public class ResSvc : MonoBehaviour
     {
         //prgCB?.Invoke();
     }
+
+    private Dictionary<string, GameObject > goDic = new Dictionary<string, GameObject>();
+
+    public GameObject LoadPrefab(string path, bool cache = false)
+    {
+        GameObject prefab = null;
+        if (!goDic.TryGetValue(path, out prefab))
+        {
+            prefab = Resources.Load<GameObject>(path);
+            if (cache)
+            {
+                goDic.Add(path, prefab);
+            }
+        }
+
+        GameObject go = null;
+        if (prefab != null)
+        {
+            go = GameObject.Instantiate(prefab);
+        }
+
+        return go;
+    }
+
     private Dictionary<string, AudioClip> adDic = new Dictionary<string, AudioClip>();
     public AudioClip LoadAudio(string path, bool cache = false)
     {
@@ -86,7 +111,15 @@ public class ResSvc : MonoBehaviour
                 {
                     unitID = 101,
                     unitName = "亚瑟",
-                    resName = "arthur"
+                    resName = "arthur",
+                    hp=6500,
+                    def=0,
+                    moveSpeed=5,
+                    colliCfg=new ColliderConfig()
+                    {
+                        mType=ColliderType.Cylinder,
+                        mRadius=(PEInt)0.5f
+                    }
                 };
 
             case 102:
@@ -94,7 +127,15 @@ public class ResSvc : MonoBehaviour
                 {
                     unitID = 102,
                     unitName = "后裔",
-                    resName = "houyi"
+                    resName = "houyi",
+                    hp = 6500,
+                    def = 0,
+                    moveSpeed = 5,
+                    colliCfg = new ColliderConfig()
+                    {
+                        mType = ColliderType.Cylinder,
+                        mRadius = (PEInt)0.5f
+                    }
                 };
         }
         return null;

@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class GMSystem : SysRoot
 {
+    public bool isActive = false;
+    private uint framID= 0;
+    private List<OpKey> opkeyLst = new List<OpKey>();
+
     public static GMSystem Instance;
     public override void InitSys()
     {
@@ -16,6 +20,7 @@ public class GMSystem : SysRoot
     }
     public void StartSimulate()
     {
+        isActive = true;
         _ = BattleSimulate();
     }
 
@@ -54,8 +59,50 @@ public class GMSystem : SysRoot
         };
         BattleSys.Instance.RspBattleStart(msg);
     }
+
+    public void SimulateServerRcvMsg(HOKMsg msg)
+    {
+        switch(msg.cmd)
+        {
+            case CMD.SndOpKey:
+                UpdateOpKey(msg.sndOpkey.opKey);
+                break;
+
+        }
+    }
+
     void Update()
     {
 
+    }
+
+    void FixedUpdate()
+    {
+      ++framID;
+        HOKMsg msg = new HOKMsg
+        {
+            cmd=CMD.NtfOpKey,
+            ntfOpKey=new NtfOpKey()
+            {
+                frameID=framID,
+                KeyLst= new List<OpKey>()
+            }
+        };
+        int count= opkeyLst.Count;
+        if (count > 0)
+        {
+            for(int i=0;i<opkeyLst.Count;i++)
+            {
+                OpKey key = opkeyLst[i];
+                msg.ntfOpKey.KeyLst.Add(key);
+            }
+        }
+        opkeyLst.Clear();
+        netSvc.AddMsgQue(msg);
+
+    }
+    void UpdateOpKey(OpKey key)
+    {
+        opkeyLst.Add(key);
     }
 }

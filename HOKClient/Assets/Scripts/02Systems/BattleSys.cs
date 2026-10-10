@@ -1,5 +1,7 @@
 ﻿
 using HOKProtocol;
+using PEMath;
+using PEPhysx;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +17,8 @@ public class BattleSys : SysRoot
 
     public PlayWnd PlayWnd;
 
+    public bool isTickFight = false;
+
     private int mapID;
 
     private List<BattleHeroData> heroLst = null;
@@ -24,6 +28,15 @@ public class BattleSys : SysRoot
 
     private AudioSource battleAudio;
 
+    uint keyID = 0;
+    public uint KeyID
+    {
+        get
+        {
+            keyID++;
+            return keyID;
+        }
+    }
     public override void InitSys()
     {
         base.InitSys();
@@ -77,8 +90,8 @@ public class BattleSys : SysRoot
         };
 
         fightMgr = fightGO.AddComponent<FightMgr>();
-        battleAudio=fightGO.AddComponent<AudioSource>();
-        MapCfg mapCfg=resSvc.GetMapConfigByID(mapID);
+        battleAudio = fightGO.AddComponent<AudioSource>();
+        MapCfg mapCfg = resSvc.GetMapConfigByID(mapID);
         fightMgr.Init(heroLst, mapCfg);
 
         HOKMsg msg = new HOKMsg()
@@ -102,5 +115,51 @@ public class BattleSys : SysRoot
         loadWnd.SetWndState(false);
 
         audioSvc.PlayBGMusic(NameDefine.BattleBGMusic);
+
+        isTickFight = true;
     }
+
+    public void NtfOpKey(HOKMsg msg)
+    {
+        if (isTickFight)
+        {
+            fightMgr.InputKey(msg.ntfOpKey.KeyLst);
+            fightMgr.Tick();
+        }
+    }
+
+    public List<PEColliderBase> GetEnvColliders()
+    {
+        return fightMgr.GetEnvColliders();
+    }
+
+    #region API Func
+    /// <summary>
+    /// 发生移动操作到服务器
+    /// </summary>
+    public bool SendMoveKey(PEVector3 logicDir)
+    {
+        HOKMsg msg = new HOKMsg()
+        {
+            cmd = CMD.SndOpKey,
+            sndOpkey = new SndOpKey()
+            {
+                roomID = root.RoomID,
+                opKey = new OpKey()
+                {
+                    opIndex = root.SelfIndex,
+                    keyType = KeyType.Move,
+                    moveKey = new MoveKey()
+                }
+            }
+        };
+
+        msg.sndOpkey.opKey.moveKey.x = logicDir.x.ScaledValue;
+        msg.sndOpkey.opKey.moveKey.z = logicDir.z.ScaledValue;
+        msg.sndOpkey.opKey.moveKey.keyID = KeyID;
+        NetSvc.Instance.SendMsg(msg);
+        return true;
+    }
+
+    #endregion
 }

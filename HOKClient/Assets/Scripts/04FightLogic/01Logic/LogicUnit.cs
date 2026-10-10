@@ -1,27 +1,33 @@
 ﻿using PEMath;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 /// <summary>
 /// 基础逻辑单位
 /// </summary>
 public abstract class LogicUnit : ILogic
 {
+    /// <summary>
+    /// 逻辑单位角色名称
+    /// </summary>
+    public string unitName;
     #region Key Properties
+
+    //是否逻辑预测位置
+    public bool isPosChanged = false;
     //逻辑位置
-    public PEVector3 logicPos;
+    PEVector3 logicPos;
     public PEVector3 LogicPos
     {
         set
         {
             logicPos = value;
+            isPosChanged = true;
         }
         get
         {
             return logicPos;
         }
     }
+    public bool isDirChanged = false;
     //逻辑方向
     PEVector3 logicDir;
     public PEVector3 LogicDir
@@ -29,6 +35,7 @@ public abstract class LogicUnit : ILogic
         set
         {
             logicDir = value;
+            isDirChanged = true;
         }
         get
         {
@@ -60,6 +67,8 @@ public abstract class LogicUnit : ILogic
     public abstract void LogicTick();
 
     public abstract void LogicUnInit();
+
+
 }
 
 interface ILogic

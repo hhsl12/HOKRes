@@ -96,14 +96,25 @@ public class NetSvc : MonoBehaviour
 
         if (client != null && client.clientSession != null)
         {
-
-        }
-        if (msgPacks.Count > 0)
-        {
-            lock (pkgque_lock)
+            if (msgPacks.Count > 0)
             {
-                HOKMsg msg = msgPacks.Dequeue();
-                HandoutMsg(msg);
+                lock (pkgque_lock)
+                {
+                    HOKMsg msg = msgPacks.Dequeue();
+                    HandoutMsg(msg);
+                }
+            }
+            return;
+        }
+        if (GMSystem.Instance.isActive)
+        {
+            if (msgPacks.Count > 0)
+            {
+                lock (pkgque_lock)
+                {
+                    HOKMsg msg = msgPacks.Dequeue();
+                    HandoutMsg(msg);
+                }
             }
         }
 
@@ -112,6 +123,13 @@ public class NetSvc : MonoBehaviour
 
     public void SendMsg(HOKMsg msg, Action<bool> cb = null)
     {
+        if (GMSystem.Instance.isActive)
+        {
+            GMSystem.Instance.SimulateServerRcvMsg(msg);
+            cb?.Invoke(true);
+            return;
+        }
+
         if (client.clientSession != null && client.clientSession.IsConnected())
         {
             client.clientSession.SendMsg(msg);
@@ -144,7 +162,7 @@ public class NetSvc : MonoBehaviour
 
         switch (msg.cmd)
         {
-
+            
             case CMD.RspLogin:
                 LoginSys.Instance.RspLogin(msg);
                 break;
@@ -165,6 +183,9 @@ public class NetSvc : MonoBehaviour
                 break;
             case CMD.RspBattleStart:
                 BattleSys.Instance.RspBattleStart(msg);
+                break;
+            case CMD.NtfOpKey:
+                BattleSys.Instance.NtfOpKey(msg);
                 break;
             default:
                 return;
