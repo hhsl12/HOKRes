@@ -579,7 +579,13 @@ MonoBehaviour:
   SmoothPos: 1
   viewPosAccer: 10
   IsSyncDir: 1
+  SmoothDir: 0
+  viewDirAccer: 0
+  AngleMultiplier: 0
   RoationRoot: {fileID: 7238942558732667199}
+  skillRange: {fileID: 4117883138375203420}
+  ani: {fileID: 7238942558722231479}
+  fade: 0.25
 --- !u!1001 &7238942558732276695
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -590,6 +596,10 @@ PrefabInstance:
     - target: {fileID: 100104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_Name
       value: houyi
+      objectReference: {fileID: 0}
+    - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_LocalPosition.x
@@ -604,6 +614,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
@@ -613,14 +627,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
-      propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
@@ -636,13 +642,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11100000, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
-      propertyPath: m_PlayAutomatically
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 11100000, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_Animation
       value: 
       objectReference: {fileID: 7400002, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
+    - target: {fileID: 11100000, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
+      propertyPath: m_PlayAutomatically
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 13700002, guid: fd10ba947a2a3574498ede806d06f855, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -656,6 +662,12 @@ PrefabInstance:
 --- !u!4 &7238942558732667199 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400104, guid: fd10ba947a2a3574498ede806d06f855,
+    type: 3}
+  m_PrefabInstance: {fileID: 7238942558732276695}
+  m_PrefabAsset: {fileID: 0}
+--- !u!111 &7238942558722231479 stripped
+Animation:
+  m_CorrespondingSourceObject: {fileID: 11100000, guid: fd10ba947a2a3574498ede806d06f855,
     type: 3}
   m_PrefabInstance: {fileID: 7238942558732276695}
   m_PrefabAsset: {fileID: 0}

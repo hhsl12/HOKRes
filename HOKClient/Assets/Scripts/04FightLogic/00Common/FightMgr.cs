@@ -8,6 +8,7 @@ public class FightMgr : MonoBehaviour
     MapRoot mapRoot;
     EnvColliders logicEnv;
 
+    Transform transFollow;
     //英雄角色集合
     List<Hero> heroLst;
 
@@ -27,6 +28,10 @@ public class FightMgr : MonoBehaviour
 
     }
 
+    public void UnInit()
+    {
+        heroLst.Clear();
+    }
     void InitHero(List<BattleHeroData> battleHeroLst, MapCfg mapCfg)
     {
         int sep = battleHeroLst.Count / 2;
@@ -69,18 +74,6 @@ public class FightMgr : MonoBehaviour
         };
         logicEnv.Init();
     }
-
-
-    public void Tick()
-    {
-        //hero tick
-        for (int i = 0; i < heroLst.Count; i++)
-        {
-            heroLst[i].LogicTick();
-        }
-    }
-
-
     List<ColliderConfig> GenerateEnvColliCfgs(Transform transEnvRoot)
     {
         List<ColliderConfig> envColliCfgLst = new List<ColliderConfig>();
@@ -119,6 +112,27 @@ public class FightMgr : MonoBehaviour
         return envColliCfgLst;
     }
 
+    private void Update()
+    {
+        if (transFollow != null)
+        {
+            mapRoot.transCameraRoot.position = transFollow.position;
+        }
+    }
+    public void Tick()
+    {
+        //hero tick
+        for (int i = 0; i < heroLst.Count; i++)
+        {
+            heroLst[i].LogicTick();
+        }
+    }
+
+    public void InitCamFollowTrans(int posIndex)
+    {
+        transFollow = heroLst[posIndex].mainViewUnit.transform;
+    }
+
     public void InputKey(List<OpKey> keyLst)
     {
         for (int i = 0; i < keyLst.Count; i++)
@@ -130,6 +144,10 @@ public class FightMgr : MonoBehaviour
         }
     }
 
+    public MainLogicUnit GetSelfHero(int posIndex)
+    {
+        return heroLst[posIndex];
+    }
     public List<PEColliderBase> GetEnvColliders()
     {
         return logicEnv.GetEnvColliders();

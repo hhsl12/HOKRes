@@ -38,6 +38,8 @@ public class UnitCfg
     //碰撞体
     public ColliderConfig colliCfg;
 
+    //技能id数组
+    public int[] skillArr;
 }
 
 public class MapCfg

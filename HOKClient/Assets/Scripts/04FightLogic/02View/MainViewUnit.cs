@@ -10,6 +10,7 @@ using UnityEngine;
 /// </summary>
 public class MainViewUnit : ViewUnit
 {
+    public Transform skillRange;
     public Animation ani;
 
     public float fade;
@@ -27,7 +28,7 @@ public class MainViewUnit : ViewUnit
         aniMoveSpeedBase = mainLogicUnit.LogicMoveSpeed.RawFloat;
     }
 
-    private void Update()
+    protected override void Update()
     {
         if (mainLogicUnit.isDirChanged)
         {
@@ -48,11 +49,11 @@ public class MainViewUnit : ViewUnit
 
     public override void PlayAni(string aniName)
     {
-        if(aniName.Contains("walk"))
+        if (aniName.Contains("walk"))
         {
-            float moveRate=mainLogicUnit.LogicMoveSpeed.RawFloat / aniMoveSpeedBase;
-            ani[aniName].speed=moveRate;
-            ani.CrossFade(aniName,fade/moveRate);
+            float moveRate = mainLogicUnit.LogicMoveSpeed.RawFloat / aniMoveSpeedBase;
+            ani[aniName].speed = moveRate;
+            ani.CrossFade(aniName, fade / moveRate);
         }
         else
         {
@@ -62,6 +63,18 @@ public class MainViewUnit : ViewUnit
 
             }
             ani.CrossFade(aniName, fade);
+        }
+    }
+
+    public void SetAtkSkillRange(bool state, float range=2.5f)
+    {
+        if(skillRange!=null)
+        {
+            //加上角色半径的长度
+            range += mainLogicUnit.ud.unitCfg.colliCfg.mRadius.RawFloat;
+
+            skillRange.localScale=new Vector3(range/2.5f,range/2.5f,1);
+            skillRange.gameObject.SetActive(state);
         }
     }
 }

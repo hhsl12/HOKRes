@@ -112,8 +112,9 @@ public class BattleSys : SysRoot
 
     public void RspBattleStart(HOKMsg msg)
     {
+        fightMgr.InitCamFollowTrans(root.SelfIndex);
         loadWnd.SetWndState(false);
-
+        PlayWnd.InitSkillInfo();
         audioSvc.PlayBGMusic(NameDefine.BattleBGMusic);
 
         isTickFight = true;
@@ -128,6 +129,11 @@ public class BattleSys : SysRoot
         }
     }
 
+    public MainLogicUnit GetSelfHero()
+    {
+        return fightMgr.GetSelfHero(root.SelfIndex);
+    }
+
     public List<PEColliderBase> GetEnvColliders()
     {
         return fightMgr.GetEnvColliders();
@@ -135,7 +141,7 @@ public class BattleSys : SysRoot
 
     #region API Func
     /// <summary>
-    /// 发生移动操作到服务器
+    /// 发送移动操作到服务器
     /// </summary>
     public bool SendMoveKey(PEVector3 logicDir)
     {
@@ -159,6 +165,14 @@ public class BattleSys : SysRoot
         msg.sndOpkey.opKey.moveKey.keyID = KeyID;
         NetSvc.Instance.SendMsg(msg);
         return true;
+    }
+
+    /// <summary>
+    /// TODO发送技能
+    /// </summary>
+    public void SendSkillKey(int skillID, Vector3 vector)
+    {
+
     }
 
     #endregion

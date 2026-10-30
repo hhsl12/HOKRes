@@ -49,7 +49,7 @@ public class ResSvc : MonoBehaviour
         //prgCB?.Invoke();
     }
 
-    private Dictionary<string, GameObject > goDic = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> goDic = new Dictionary<string, GameObject>();
 
     public GameObject LoadPrefab(string path, bool cache = false)
     {
@@ -112,14 +112,16 @@ public class ResSvc : MonoBehaviour
                     unitID = 101,
                     unitName = "亚瑟",
                     resName = "arthur",
-                    hp=6500,
-                    def=0,
-                    moveSpeed=5,
-                    colliCfg=new ColliderConfig()
+                    hp = 6500,
+                    def = 0,
+                    moveSpeed = 5,
+                    colliCfg = new ColliderConfig()
                     {
-                        mType=ColliderType.Cylinder,
-                        mRadius=(PEInt)0.5f
-                    }
+                        mType = ColliderType.Cylinder,
+                        mRadius = (PEInt)0.5f
+                    },
+                    skillArr = new int[] { 1010, 1011, 1012, 1013 }
+
                 };
 
             case 102:
@@ -135,10 +137,30 @@ public class ResSvc : MonoBehaviour
                     {
                         mType = ColliderType.Cylinder,
                         mRadius = (PEInt)0.5f
-                    }
+                    },
+                    skillArr = new int[] { 1020, 1021, 1022, 1023 }
+
                 };
         }
         return null;
+    }
+
+    public SkillCfg GetSkillConfigByID(int skillID)
+    {
+        switch (skillID)
+        {
+            case 1010:
+                return ResSkillConfigs.sk_1010;
+            case 1011:
+                return ResSkillConfigs.sk_1011;
+            case 1012:
+                return ResSkillConfigs.sk_1012;
+            case 1013:
+                return ResSkillConfigs.sk_1013;
+            default:
+                this.Error("Get Skill Config Failed,SkillID:" + skillID);
+                return null;
+        }
     }
 
     public MapCfg GetMapConfigByID(int mapID)
@@ -149,7 +171,8 @@ public class ResSvc : MonoBehaviour
                 return new MapCfg()
                 {
                     mapID = 101,
-
+                    blueBorn = new PEVector3(-27, 0, 0),
+                    redBorn = new PEVector3(27, 0, 0),
                     bornDelay = 15000,
                     barnInterval = 2000,
                     waveInterval = 50000
@@ -158,7 +181,8 @@ public class ResSvc : MonoBehaviour
                 return new MapCfg()
                 {
                     mapID = 101,
-
+                    blueBorn = new PEVector3(-27, 0, 0),
+                    redBorn = new PEVector3(27, 0, 0),
                     bornDelay = 15000,
                     barnInterval = 2000,
                     waveInterval = 50000
