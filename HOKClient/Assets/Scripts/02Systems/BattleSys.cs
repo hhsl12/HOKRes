@@ -17,6 +17,8 @@ public class BattleSys : SysRoot
 
     public PlayWnd PlayWnd;
 
+    public float SkillDisMultipler;
+
     public bool isTickFight = false;
 
     private int mapID;
@@ -172,7 +174,7 @@ public class BattleSys : SysRoot
     /// </summary>
     public void SendSkillKey(int skillID, Vector3 vector)
     {
-
+        this.Log($"Rls Skill:{skillID} with Data {vector}");
     }
 
     #endregion

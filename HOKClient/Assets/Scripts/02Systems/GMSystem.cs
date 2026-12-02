@@ -7,14 +7,14 @@ using UnityEngine;
 public class GMSystem : SysRoot
 {
     public bool isActive = false;
-    private uint framID= 0;
+    private uint framID = 0;
     private List<OpKey> opkeyLst = new List<OpKey>();
 
     public static GMSystem Instance;
     public override void InitSys()
     {
         base.InitSys();
-        Instance=this;
+        Instance = this;
         this.Log("Init GMSystem Done.");
 
     }
@@ -41,10 +41,10 @@ public class GMSystem : SysRoot
                 mapID = 102,
                 heroList = new List<BattleHeroData>()
                 {
-                    new BattleHeroData{heroID=101,userName="plane"},
-                    new BattleHeroData{heroID=102,userName="plane"}
+                    new BattleHeroData{heroID=102,userName="plane"},
+                    new BattleHeroData{heroID=101,userName="plane"}
                 },
-                posIndex= 0
+                posIndex = 0
             }
         };
 
@@ -62,7 +62,7 @@ public class GMSystem : SysRoot
 
     public void SimulateServerRcvMsg(HOKMsg msg)
     {
-        switch(msg.cmd)
+        switch (msg.cmd)
         {
             case CMD.SndOpKey:
                 UpdateOpKey(msg.sndOpkey.opKey);
@@ -78,20 +78,20 @@ public class GMSystem : SysRoot
 
     void FixedUpdate()
     {
-      ++framID;
+        ++framID;
         HOKMsg msg = new HOKMsg
         {
-            cmd=CMD.NtfOpKey,
-            ntfOpKey=new NtfOpKey()
+            cmd = CMD.NtfOpKey,
+            ntfOpKey = new NtfOpKey()
             {
-                frameID=framID,
-                KeyLst= new List<OpKey>()
+                frameID = framID,
+                KeyLst = new List<OpKey>()
             }
         };
-        int count= opkeyLst.Count;
+        int count = opkeyLst.Count;
         if (count > 0)
         {
-            for(int i=0;i<opkeyLst.Count;i++)
+            for (int i = 0; i < opkeyLst.Count; i++)
             {
                 OpKey key = opkeyLst[i];
                 msg.ntfOpKey.KeyLst.Add(key);

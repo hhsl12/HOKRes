@@ -1,4 +1,4 @@
-﻿using PEMath;
+﻿ using PEMath;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +6,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 public partial class PlayWnd : WindowRoot
 {
+    public Image imgCancelSkill;
+
     public Image imgTouch;
     public Image imgDirBg;
     public Image imgDirPoint;

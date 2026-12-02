@@ -1310,6 +1310,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 681318652}
     m_Modifications:
+    - target: {fileID: 366162954, guid: a6904fc30642caf41829d7dc95fb5aa9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 134109196417661294, guid: a6904fc30642caf41829d7dc95fb5aa9,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1425,7 +1429,47 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 354516099827918667, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426640615830701701, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770779628921507539, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2797356626650789713, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761766684224415498, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4683027458676102322, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6874812455730440589, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6994489604062757350, guid: a6904fc30642caf41829d7dc95fb5aa9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9063511816360223382, guid: a6904fc30642caf41829d7dc95fb5aa9,
         type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1456,6 +1500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67ad8090265405543ade316be828f5e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  imgCancelSkill: {fileID: 1581722131}
   imgTouch: {fileID: 1745119452}
   imgDirBg: {fileID: 885422620}
   imgDirPoint: {fileID: 58553926}
@@ -1823,6 +1868,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1581722131 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 366162956, guid: a6904fc30642caf41829d7dc95fb5aa9,
+    type: 3}
+  m_PrefabInstance: {fileID: 1581722095}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &1724689865 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 900519225, guid: a6ec242bb0287b9459a441ad78d6bdf9,
@@ -1951,6 +2008,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loadWnd: {fileID: 8932819428966109178}
   PlayWnd: {fileID: 1581722098}
+  SkillDisMultipler: 0.03
   isTickFight: 0
 --- !u!114 &1785671396
 MonoBehaviour:

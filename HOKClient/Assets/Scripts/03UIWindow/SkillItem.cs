@@ -41,7 +41,125 @@ public class SkillItem : WindowRoot
 
         if (skillcfg.isNormalAttack == false)
         {
+            
+            SetSprite(skillIcon,"ResImages/PlayWnd/"+skillcfg.iconName);
+            SetActive(imgCD, false);
+            SetActive(txtCD, false);
 
+            OnClickDown(skillIcon.gameObject, (evt, args) =>
+            {
+                startPos = evt.position;
+                SetActive(imgCycle);
+                SetActive(imgPoint);
+                ShowSkillAtkRange(true);
+
+                if (skillCfg.releaseMode == ReleaseModeEnum.Position)
+                {
+                    viewHero.SetSkillGuide(skillIndex, true, ReleaseModeEnum.Position, Vector3.zero);
+                }
+                else if (skillCfg.releaseMode == ReleaseModeEnum.Direction)
+                {
+                    viewHero.SetSkillGuide(skillIndex,true,ReleaseModeEnum.Direction, Vector3.zero);
+                }
+            });
+
+            OnDrag(skillIcon.gameObject, (evt, args) =>
+            {
+                Vector2 dir=evt.position - startPos;
+
+                float len=dir.magnitude;
+                if (len>pointDis)
+                {
+                    Vector2 clamDir = Vector2.ClampMagnitude(dir, pointDis);
+                    imgPoint.transform.position = startPos+clamDir;
+                }
+                else
+                {
+                    imgPoint.transform.position = evt.position;
+                }
+
+                if (skillcfg.releaseMode == ReleaseModeEnum.Position)
+                {
+                    if (dir == Vector2.zero)
+                    {
+                        return;
+                    }
+                    dir = BattleSys.Instance.SkillDisMultipler * dir;
+                    Vector2 clampDir = Vector2.ClampMagnitude(dir, skillCfg.targetCfg.selectRange);
+                    Vector3 clampDirVector3=new Vector3(clampDir.x,0,clampDir.y);
+                    clampDirVector3 = Quaternion.Euler(0, 45, 0) * clampDirVector3;
+                    viewHero.SetSkillGuide(skillIndex, true, ReleaseModeEnum.Position, clampDirVector3);
+                }
+                else if (skillcfg.releaseMode == ReleaseModeEnum.Direction)
+                {
+                    Vector3 dirVector3=new Vector3(dir.x,0,dir.y);
+                    dirVector3=Quaternion.Euler(0,45,0) * dirVector3;
+                    viewHero.SetSkillGuide(skillIndex, true, ReleaseModeEnum.Direction, dirVector3.normalized);
+                }
+                else
+                {
+                    this.Warn(skillcfg.releaseMode.ToString());
+                }
+
+                if (len>=ClientConfig.SkillCancelDis)
+                {
+                    SetActive(BattleSys.Instance.PlayWnd.imgCancelSkill);
+                }
+                else
+                {
+                    SetActive(BattleSys.Instance.PlayWnd.imgCancelSkill,false);
+
+                }
+            });
+
+            OnClickUp(skillIcon.gameObject, (evt, args) =>
+            {
+                Vector2 dir = evt.position - startPos;
+                imgPoint.transform.position = transform.position;
+                SetActive(imgCycle, false);
+                SetActive(imgPoint, false);
+
+                SetActive(BattleSys.Instance.PlayWnd.imgCancelSkill, false);
+                ShowSkillAtkRange(false);
+                if (dir.magnitude >= ClientConfig.SkillCancelDis)
+                {
+                    viewHero.DisableSkillGuide(skillIndex);
+                    return;
+                }
+
+                if (skillcfg.releaseMode == ReleaseModeEnum.Click)
+                {
+                    this.Log("直接释放技能");
+                    ClickSkillItem();
+                }
+                else if(skillcfg.releaseMode == ReleaseModeEnum.Position)
+                {
+                    dir = BattleSys.Instance.SkillDisMultipler * dir;
+                    Vector2 clampDir = Vector2.ClampMagnitude(dir, skillCfg.targetCfg.selectRange);
+                    this.Log("Pos Info" + clampDir.ToString());
+                    viewHero.DisableSkillGuide(skillIndex);
+                    Vector3 clampDirVector3 = new Vector3(clampDir.x, 0, clampDir.y);
+                    clampDirVector3 = Quaternion.Euler(0, 45, 0) * clampDirVector3;
+
+                    ClickSkillItem(clampDirVector3); 
+                }
+                else if(skillcfg.releaseMode == ReleaseModeEnum.Direction)
+                {
+                    if (dir == Vector2.zero)
+                    {
+                        return;
+                    }
+                    Vector3 dirVector3 = new Vector3(dir.x, 0, dir.y);
+                    dirVector3 = Quaternion.Euler(0, 45, 0) * dirVector3;
+                    ClickSkillItem(dirVector3);
+
+                }
+                else
+                {
+                    this.Warn("skill release mode not exist");
+                }
+                ShowEffect();
+            });
         }
         else
         {
